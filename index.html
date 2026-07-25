@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyberpunk CyberCount - Real-Time AI Finger Counter</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- MediaPipe Libraries via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="cyber-theme">
+  <div class="app-background"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="app-container">
+    <!-- Top Cyberpunk HUD Header -->
+    <header class="hud-header">
+      <div class="brand-section">
+        <div class="logo-icon">🖐️</div>
+        <div>
+          <h1 class="glitch-text" data-text="CYBER-COUNT">CYBER-COUNT</h1>
+          <p class="subtitle">AI REAL-TIME FINGER TRACKER</p>
+        </div>
+      </div>
+
+      <!-- Main Combined Finger Count Display -->
+      <div class="hud-total-card">
+        <span class="hud-label">COMBINED COUNT</span>
+        <div class="hud-value-group">
+          <span id="total-count" class="hud-count">0</span>
+          <span class="hud-max">/ 10</span>
+        </div>
+      </div>
+
+      <!-- Active Recognized Gesture Display -->
+      <div class="hud-gesture-card">
+        <span class="hud-label">PRIMARY GESTURE</span>
+        <div class="gesture-badge" id="primary-gesture-badge">
+          <span id="gesture-icon" class="gesture-icon">🔍</span>
+          <span id="gesture-name" class="gesture-name">SEARCHING...</span>
+        </div>
+      </div>
+
+      <!-- Start/Stop Toggle Button Header Shortcut -->
+      <div class="hud-toggle-section">
+        <button id="toggle-tracking-btn-header" class="cyber-btn btn-toggle-active">
+          <span class="btn-icon">⏸️</span> PAUSE TRACKING
+        </button>
+      </div>
+
+      <!-- Live Performance Metrics -->
+      <div class="hud-metrics">
+        <div class="metric-item">
+          <span class="metric-label">FPS</span>
+          <span id="fps-counter" class="metric-value">00</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">LATENCY</span>
+          <span id="latency-counter" class="metric-value">0ms</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area: Video Stage + Control Sidebar -->
+    <main class="main-stage">
+      <!-- Video Container with Mirrored Canvas Overlay -->
+      <div class="viewport-wrapper">
+        <div class="video-container" id="video-container">
+          <!-- Video Element (Hidden rendering target for MediaPipe) -->
+          <video id="webcam" playsinline muted></video>
+
+          <!-- Skeleton Overlay Canvas (Mirrored via CSS) -->
+          <canvas id="output-canvas"></canvas>
+
+          <!-- Floating Hand Count Overlay Markers (Positioned dynamically) -->
+          <div id="floating-markers-container" class="floating-markers-container"></div>
+
+          <!-- Camera Loading / Permission Fallback Overlay -->
+          <div id="camera-overlay" class="camera-overlay">
+            <div class="overlay-content">
+              <div class="cyber-spinner"></div>
+              <h2 id="overlay-status-title">INITIALIZING QUANTUM VISION...</h2>
+              <p id="overlay-status-desc">Requesting camera permissions. Please allow access to begin live finger tracking.</p>
+              <button id="retry-cam-btn" class="cyber-btn hidden">
+                <span class="btn-glitch"></span>RETRY CAMERA ACCESS
+              </button>
+            </div>
+          </div>
+
+          <!-- Status Banner (No Hand / Paused) -->
+          <div id="status-banner" class="status-banner no-hand-banner hidden">
+            <span class="pulse-dot"></span> <span id="status-banner-text">NO HAND DETECTED IN FIELD OF VIEW</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Control & Analytics Sidebar -->
+      <aside class="control-sidebar">
+        <!-- Control Panel Section -->
+        <div class="sidebar-card">
+          <h3 class="card-title">SYSTEM CONTROLS</h3>
+
+          <!-- Primary Start / Stop Process Toggle -->
+          <div class="control-group">
+            <button id="toggle-tracking-btn" class="cyber-btn btn-toggle-active btn-large">
+              <span class="btn-icon">⏸️</span> PAUSE TRACKING
+            </button>
+          </div>
+          
+          <!-- Camera Source Selector -->
+          <div class="control-group">
+            <label for="camera-select">INPUT DEVICE</label>
+            <select id="camera-select" class="cyber-select">
+              <option value="">Detecting Cameras...</option>
+            </select>
+          </div>
+
+          <!-- Detection Confidence Slider -->
+          <div class="control-group">
+            <div class="slider-header">
+              <label for="det-confidence">DETECTION THRESHOLD</label>
+              <span id="det-conf-val" class="slider-val">0.65</span>
+            </div>
+            <input type="range" id="det-confidence" min="0.1" max="0.95" step="0.05" value="0.65" class="cyber-slider">
+          </div>
+
+          <!-- Tracking Confidence Slider -->
+          <div class="control-group">
+            <div class="slider-header">
+              <label for="track-confidence">TRACKING THRESHOLD</label>
+              <span id="track-conf-val" class="slider-val">0.65</span>
+            </div>
+            <input type="range" id="track-confidence" min="0.1" max="0.95" step="0.05" value="0.65" class="cyber-slider">
+          </div>
+
+          <!-- Skeleton Visual Theme Selector -->
+          <div class="control-group">
+            <label for="skeleton-style">SKELETON OVERLAY STYLE</label>
+            <select id="skeleton-style" class="cyber-select">
+              <option value="cyber-neon" selected>⚡ Cyber Neon Cyan/Magenta</option>
+              <option value="laser-green">☣️ Matrix Laser Green</option>
+              <option value="plasma-purple">🔮 Plasma Purple Pulse</option>
+              <option value="minimal-dots">⚪ Minimalist Joint Dots</option>
+            </select>
+          </div>
+
+          <!-- Toggles & Actions -->
+          <div class="toggle-group-col">
+            <label class="cyber-checkbox-label">
+              <input type="checkbox" id="selfie-toggle" checked>
+              <span class="checkbox-custom"></span>
+              SELFIE CAMERA (FLIP LEFT/RIGHT)
+            </label>
+            <label class="cyber-checkbox-label">
+              <input type="checkbox" id="sound-toggle" checked>
+              <span class="checkbox-custom"></span>
+              ENABLE AUDIO FEEDBACK
+            </label>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <button id="snapshot-btn" class="cyber-btn btn-primary">
+              📸 SNAPSHOT
+            </button>
+            <button id="reset-stats-btn" class="cyber-btn btn-secondary">
+              🔄 RESET STATS
+            </button>
+          </div>
+        </div>
+
+        <!-- Telemetry & Analytics Card -->
+        <div class="sidebar-card">
+          <h3 class="card-title">SESSION ANALYTICS</h3>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-number" id="stat-left-count">0</span>
+              <span class="stat-lbl">LEFT HAND</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number" id="stat-right-count">0</span>
+              <span class="stat-lbl">RIGHT HAND</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number" id="stat-peak-count">0</span>
+              <span class="stat-lbl">PEAK COUNT</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number" id="stat-frames-processed">0</span>
+              <span class="stat-lbl">FRAMES DETECTED</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gesture Recognition Cheat Sheet -->
+        <div class="sidebar-card">
+          <h3 class="card-title">SUPPORTED GESTURES</h3>
+          <div class="gesture-list">
+            <div class="gesture-item"><span class="g-icon">🖐️</span> Open Hand (5)</div>
+            <div class="gesture-item"><span class="g-icon">✊</span> Fist (0)</div>
+            <div class="gesture-item"><span class="g-icon">✌️</span> Peace Sign (2)</div>
+            <div class="gesture-item"><span class="g-icon">👍</span> Thumbs Up (1)</div>
+            <div class="gesture-item"><span class="g-icon">🤘</span> Rock / Metal (2)</div>
+            <div class="gesture-item"><span class="g-icon">👆</span> Pointing (1)</div>
+            <div class="gesture-item"><span class="g-icon">🤙</span> Call Me (2)</div>
+            <div class="gesture-item"><span class="g-icon">👌</span> OK Sign (3)</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="hud-footer">
+      <span>CYBER-COUNT v1.0.0 &bull; MediaPipe Hands ML Engine &bull; Pure Client-Side GPU Processing</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

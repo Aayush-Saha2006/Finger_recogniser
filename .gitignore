@@ -1,0 +1,6 @@
+# Ignore prompt file as requested
+finger-counter-demo-prompt.md
+
+# OS files
+.DS_Store
+Thumbs.db

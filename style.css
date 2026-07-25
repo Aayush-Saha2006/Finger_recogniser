@@ -1,0 +1,758 @@
+/* ==========================================================================
+   CYBERPUNK NEON GLASSMORPHISM HUD - STYLESHEET
+   ========================================================================== */
+
+:root {
+  --bg-color: #06080d;
+  
+  /* Ultra-Glassmorphism System */
+  --glass-bg: rgba(12, 16, 26, 0.65);
+  --glass-bg-hover: rgba(20, 26, 42, 0.75);
+  --glass-border: rgba(0, 243, 255, 0.35);
+  --glass-border-magenta: rgba(255, 0, 85, 0.35);
+  --glass-glow: rgba(0, 243, 255, 0.12);
+  --glass-glow-magenta: rgba(255, 0, 85, 0.12);
+  --glass-blur: blur(16px) saturate(180%);
+  
+  --neon-cyan: #00f3ff;
+  --neon-magenta: #ff0055;
+  --neon-yellow: #ffb700;
+  --neon-green: #00ff66;
+  --neon-purple: #b026ff;
+  
+  --text-main: #f0f6fc;
+  --text-muted: #919eab;
+  --text-dark: #06080d;
+  
+  --font-orbitron: 'Orbitron', sans-serif;
+  --font-outfit: 'Outfit', sans-serif;
+  
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.cyber-theme {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-outfit);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Atmospheric Ambient Background & Mesh Grid */
+.app-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: 
+    radial-gradient(circle at 10% 15%, rgba(0, 243, 255, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 90% 85%, rgba(255, 0, 85, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(6, 8, 13, 0.98) 0%, #040508 100%);
+  z-index: -2;
+}
+
+.grid-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: 
+    linear-gradient(rgba(0, 243, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Main App Wrapper */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  min-height: 100vh;
+  gap: 1.5rem;
+}
+
+/* ==========================================================================
+   GLASSMORPHISM HEADER HUD
+   ========================================================================== */
+.hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: 
+    0 8px 32px 0 var(--glass-glow),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.75rem;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+.brand-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-icon {
+  font-size: 2.4rem;
+  filter: drop-shadow(0 0 10px var(--neon-cyan));
+  animation: floatIcon 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatIcon {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+
+.glitch-text {
+  font-family: var(--font-orbitron);
+  font-size: 1.9rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, var(--neon-cyan) 0%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 12px rgba(0, 243, 255, 0.5));
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  font-family: var(--font-orbitron);
+  letter-spacing: 3px;
+  color: var(--neon-magenta);
+}
+
+/* Combined Total Glass Card */
+.hud-total-card {
+  background: rgba(0, 243, 255, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 
+    0 4px 20px rgba(0, 243, 255, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 150px;
+}
+
+.hud-label {
+  font-family: var(--font-orbitron);
+  font-size: 0.65rem;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+}
+
+.hud-value-group {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.hud-count {
+  font-family: var(--font-orbitron);
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 16px var(--neon-cyan);
+}
+
+.hud-max {
+  font-family: var(--font-orbitron);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Gesture Glass Card */
+.hud-gesture-card {
+  background: rgba(255, 0, 85, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border-magenta);
+  box-shadow: 
+    0 4px 20px rgba(255, 0, 85, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 190px;
+}
+
+.gesture-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.gesture-icon {
+  font-size: 1.5rem;
+}
+
+.gesture-name {
+  font-family: var(--font-orbitron);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--neon-magenta);
+  text-shadow: 0 0 10px var(--neon-magenta);
+}
+
+/* Telemetry Metrics */
+.hud-metrics {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.metric-label {
+  font-family: var(--font-orbitron);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.metric-value {
+  font-family: var(--font-orbitron);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--neon-green);
+  text-shadow: 0 0 10px var(--neon-green);
+}
+
+/* Header Toggle Button Section */
+.hud-toggle-section {
+  display: flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   MAIN STAGE & VIDEO VIEWPORT
+   ========================================================================== */
+.main-stage {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+@media (max-width: 1100px) {
+  .main-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+.viewport-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    0 0 25px rgba(0, 243, 255, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mirrored Feed & Overlay Canvas */
+#webcam {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+#output-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+
+/* Floating Hand Count Glass Badges */
+.floating-markers-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hand-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: rgba(12, 16, 26, 0.85);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1.5px solid var(--neon-cyan);
+  border-radius: 25px;
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 
+    0 0 20px var(--neon-cyan),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  transition: all 0.1s ease-out;
+  z-index: 10;
+}
+
+.hand-marker.left-hand {
+  border-color: var(--neon-magenta);
+  box-shadow: 
+    0 0 20px var(--neon-magenta),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.marker-label {
+  font-family: var(--font-orbitron);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.marker-count {
+  font-family: var(--font-orbitron);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--neon-cyan);
+}
+
+.left-hand .marker-count {
+  color: var(--neon-magenta);
+}
+
+/* Glassmorphism Camera Overlay */
+.camera-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(6, 8, 13, 0.92);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  padding: 2rem;
+  text-align: center;
+  transition: opacity 0.3s ease;
+}
+
+.camera-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay-content {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.cyber-spinner {
+  width: 64px;
+  height: 64px;
+  border: 3px solid transparent;
+  border-top-color: var(--neon-cyan);
+  border-right-color: var(--neon-magenta);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  filter: drop-shadow(0 0 10px var(--neon-cyan));
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+#overlay-status-title {
+  font-family: var(--font-orbitron);
+  font-size: 1.3rem;
+  color: var(--neon-cyan);
+  letter-spacing: 1px;
+}
+
+#overlay-status-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Status Banner */
+.status-banner {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(12, 16, 26, 0.85);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 183, 0, 0.4);
+  border-radius: 25px;
+  padding: 8px 20px;
+  font-family: var(--font-orbitron);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: var(--neon-yellow);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 0 20px rgba(255, 183, 0, 0.25);
+  z-index: 15;
+  transition: opacity 0.3s ease;
+}
+
+.status-banner.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--neon-yellow);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--neon-yellow);
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+/* ==========================================================================
+   SIDEBAR & FROSTED GLASS CARDS
+   ========================================================================== */
+.control-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.sidebar-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md);
+  padding: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card-title {
+  font-family: var(--font-orbitron);
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  color: var(--neon-cyan);
+  border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+  padding-bottom: 0.6rem;
+}
+
+/* Controls */
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.control-group label, .slider-header label {
+  font-family: var(--font-orbitron);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.slider-val {
+  font-family: var(--font-orbitron);
+  font-size: 0.75rem;
+  color: var(--neon-cyan);
+}
+
+.cyber-select {
+  background: rgba(6, 8, 13, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-outfit);
+  font-size: 0.85rem;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cyber-select:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 12px rgba(0, 243, 255, 0.4);
+}
+
+.cyber-slider {
+  accent-color: var(--neon-cyan);
+  cursor: pointer;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.toggle-group-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.2rem 0;
+}
+
+.cyber-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-orbitron);
+  font-size: 0.7rem;
+  color: var(--text-main);
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.cyber-checkbox-label input {
+  display: none;
+}
+
+.checkbox-custom {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  background: rgba(6, 8, 13, 0.9);
+  display: inline-block;
+  position: relative;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.cyber-checkbox-label input:checked + .checkbox-custom {
+  background: var(--neon-cyan);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.cyber-checkbox-label input:checked + .checkbox-custom::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #000;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Glass Buttons & Start/Stop Toggle States */
+.action-buttons {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+.cyber-btn {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-orbitron);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--neon-cyan);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-large {
+  padding: 0.9rem 1.2rem;
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+/* Toggle Active (Tracking Live) State */
+.btn-toggle-active {
+  background: rgba(255, 0, 85, 0.15);
+  border-color: var(--neon-magenta);
+  color: var(--neon-magenta);
+  box-shadow: 
+    0 4px 15px rgba(255, 0, 85, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.btn-toggle-active:hover {
+  background: var(--neon-magenta);
+  color: #000;
+  box-shadow: 0 0 25px var(--neon-magenta);
+}
+
+/* Toggle Paused (Tracking Stopped) State */
+.btn-toggle-paused {
+  background: rgba(0, 255, 102, 0.15);
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+  box-shadow: 
+    0 4px 15px rgba(0, 255, 102, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.btn-toggle-paused:hover {
+  background: var(--neon-green);
+  color: #000;
+  box-shadow: 0 0 25px var(--neon-green);
+}
+
+.btn-primary {
+  background: rgba(0, 243, 255, 0.15);
+  color: var(--neon-cyan);
+  box-shadow: 
+    0 4px 15px rgba(0, 243, 255, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary:hover {
+  background: var(--neon-cyan);
+  color: var(--text-dark);
+  box-shadow: 0 0 25px var(--neon-cyan);
+}
+
+.btn-secondary {
+  background: rgba(255, 0, 85, 0.15);
+  border-color: var(--neon-magenta);
+  color: var(--neon-magenta);
+  box-shadow: 
+    0 4px 15px rgba(255, 0, 85, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+  background: var(--neon-magenta);
+  color: var(--text-dark);
+  box-shadow: 0 0 25px var(--neon-magenta);
+}
+
+/* Analytics Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.stat-box {
+  background: rgba(6, 8, 13, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-number {
+  font-family: var(--font-orbitron);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 8px rgba(0, 243, 255, 0.4);
+}
+
+.stat-lbl {
+  font-family: var(--font-orbitron);
+  font-size: 0.55rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* Gesture List */
+.gesture-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.gesture-item {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(6, 8, 13, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.g-icon {
+  font-size: 1rem;
+}
+
+/* Footer */
+.hud-footer {
+  text-align: center;
+  font-family: var(--font-orbitron);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  padding: 0.5rem 0;
+  letter-spacing: 1px;
+}
